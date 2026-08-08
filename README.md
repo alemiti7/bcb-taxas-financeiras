@@ -1,6 +1,13 @@
 # bcb-taxas-financeiras
 
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" width="60" align="right" alt="Python" />
+
 Script em Python para consultar as principais taxas e índices financeiros do Brasil diretamente na API de **Séries Temporais do Banco Central do Brasil (SGS/BCB)** — sem dependências externas, apenas a biblioteca padrão do Python.
+
+[![Python](https://img.shields.io/badge/Python-3.7%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Dependências](https://img.shields.io/badge/Depend%C3%AAncias-nenhuma-4c1)](#requisitos)
+[![Licença](https://img.shields.io/badge/Licen%C3%A7a-MIT-yellow)](LICENSE)
+[![Versão](https://img.shields.io/badge/Vers%C3%A3o-1.0-blue)]()
 
 ## O que ele faz
 
@@ -67,3 +74,11 @@ print(dados)
 ## Licença
 
 Este projeto está licenciado sob a licença MIT — veja o arquivo [LICENSE](LICENSE) para detalhes.
+
+## ✒️ Autores
+
+| Autor | Papel |
+|---|---|
+| [Alexandre Mitsuru Nikaitow](https://github.com/alemiti7) | Desenvolvimento Inicial |
+
+Para bugs e sugestões: [alemiti@gmail.com](mailto:alemiti@gmail.com)
