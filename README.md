@@ -1,0 +1,69 @@
+# bcb-taxas-financeiras
+
+Script em Python para consultar as principais taxas e índices financeiros do Brasil diretamente na API de **Séries Temporais do Banco Central do Brasil (SGS/BCB)** — sem dependências externas, apenas a biblioteca padrão do Python.
+
+## O que ele faz
+
+Consulta o valor mais recente das seguintes séries:
+
+| Nome | Código SGS | Descrição |
+|---|---|---|
+| Selic Meta | 432 | Meta da taxa Selic definida pelo Copom |
+| Selic Diária | 11 | Taxa Selic efetiva diária |
+| CDI | 12 | Certificado de Depósito Interbancário |
+| IPCA | 433 | Índice de Preços ao Consumidor Amplo |
+| IPCA-15 (aprox. IPCA-E) | 7478 | Prévia do IPCA — usada aqui como aproximação do IPCA-E |
+| INPC | 188 | Índice Nacional de Preços ao Consumidor |
+| IGP-M | 189 | Índice Geral de Preços - Mercado |
+| Poupança | 195 | Rendimento mensal da poupança |
+| Dólar Venda | 1 | Cotação de venda PTAX |
+| Dólar Compra | 10813 | Cotação de compra PTAX |
+
+## ⚠️ Aviso importante sobre o IPCA-E
+
+O **IPCA-E oficial**, usado em correção monetária judicial (ex.: ações de improbidade administrativa, ressarcimento ao erário), **não possui série própria no SGS/BCB**. Ele é calculado pelo IBGE com metodologia específica (prévia mensal, base diferente do IPCA cheio).
+
+Este script usa o **IPCA-15** (código 7478) apenas como aproximação. **Não utilize esse valor como substituto oficial em cálculos judiciais** — consulte o [SIDRA/IBGE](https://sidra.ibge.gov.br/) ou calculadoras homologadas, como a do [CJF](https://www.cjf.jus.br/).
+
+## Requisitos
+
+- Python 3.7+
+- Nenhuma dependência externa (usa apenas `json`, `time` e `urllib` da biblioteca padrão)
+
+## Como usar
+
+```bash
+python3 bcb_taxas.py
+```
+
+Saída esperada (exemplo):
+
+```
+Selic Meta: [{'data': '01/08/2026', 'valor': '15.00'}]
+Selic Diaria: [{'data': '07/08/2026', 'valor': '15.00'}]
+CDI: [{'data': '07/08/2026', 'valor': '14.90'}]
+...
+```
+
+### Usando como módulo
+
+```python
+from bcb_taxas import buscar_taxa, SERIES
+
+dados = buscar_taxa(SERIES["CDI"], quantidade=5)  # últimos 5 valores
+print(dados)
+```
+
+## Características
+
+- **Retry automático**: em caso de falha de rede, tenta novamente com backoff exponencial (2s, 4s, ...) até o número de tentativas configurado.
+- **Tratamento de erros**: cada série é consultada de forma isolada, então falha em uma não interrompe as demais.
+- **Sem dependências externas**: fácil de rodar em qualquer ambiente com Python.
+
+## Fonte dos dados
+
+[API de Dados Abertos do Banco Central do Brasil (SGS)](https://dadosabertos.bcb.gov.br/) — dados públicos e gratuitos.
+
+## Licença
+
+Este projeto está licenciado sob a licença MIT — veja o arquivo [LICENSE](LICENSE) para detalhes.
