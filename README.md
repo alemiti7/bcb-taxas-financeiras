@@ -71,6 +71,37 @@ print(dados)
 
 [API de Dados Abertos do Banco Central do Brasil (SGS)](https://dadosabertos.bcb.gov.br/) — dados públicos e gratuitos.
 
+## Como a URL da API é montada
+
+```python
+url = f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{codigo_serie}/dados/ultimos/{quantidade}?formato=json"
+```
+
+O SGS (Sistema Gerenciador de Séries Temporais) do Banco Central expõe cada indicador como uma **série numerada**. A URL é montada em partes:
+
+| Parte | O que é | Exemplo |
+|---|---|---|
+| `https://api.bcb.gov.br/dados/serie/bcdata.sgs.` | Endpoint fixo do SGS | — |
+| `{codigo_serie}` | Código numérico da série, definido no dicionário `SERIES` | `12` (CDI) |
+| `/dados/ultimos/{quantidade}` | Filtro de quantidade — pega os N valores mais recentes | `/dados/ultimos/1` |
+| `?formato=json` | Formato de resposta (também aceita `csv` e `xml`) | — |
+
+Com `codigo_serie=12` e `quantidade=1`, a URL final fica:
+
+```
+https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados/ultimos/1?formato=json
+```
+
+E a resposta da API é uma lista de dicts com `data` e `valor`:
+
+```json
+[{"data": "07/08/2026", "valor": "14.90"}]
+```
+
+Cada nome em `SERIES` (ex.: `"CDI": 12`) mapeia para esse `codigo_serie`. Para descobrir o código de outros indicadores, use o [catálogo de séries do SGS](https://www3.bcb.gov.br/sgspub/localizarseries/localizarSeries.do?method=prepararTelaLocalizarSeries) — basta buscar pelo nome do indicador e o código aparece na URL de cada série.
+
+> **Nota:** essa mesma URL também aceita outros filtros de período, como `/dados?dataInicial=DD/MM/AAAA&dataFinal=DD/MM/AAAA` no lugar de `/dados/ultimos/{quantidade}`, caso você queira buscar uma série histórica em vez do valor mais recente.
+
 ## Licença
 
 Este projeto está licenciado sob a licença MIT — veja o arquivo [LICENSE](LICENSE) para detalhes.
